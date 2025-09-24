@@ -98,7 +98,7 @@ body {
 }
 
 .input {
-  @apply bg-bg-elev border border-stroke text-text placeholder-text-dim rounded-lg px-3 py-2 focus:border-brand focus:ring-1 focus:ring-brand transition-colors duration-200;
+  @apply bg-bg-elev border border-stroke text-text placeholder-text-dim rounded-lg px-3 py-2 transition-colors duration-200;
 }
 
 .content-offset {
