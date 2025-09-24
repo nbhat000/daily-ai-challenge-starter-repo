@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens */
+:root {
+  --bg-root: #0B0F1A;
+  --bg-elev: #121827;
+  --stroke: rgba(255,255,255,0.06);
+  --text: rgba(255,255,255,0.92);
+  --text-dim: #8A94A7;
+  --brand: #8B5CF6;
+  --brand-2: #7C3AED;
+  --success: #10B981;
+  --warning: #F59E0B;
+}
+
+/* Global styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-root);
+  color: var(--text);
+  letter-spacing: -0.025em;
+}
+
+/* Focus styles */
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--stroke);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dim);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Utility classes */
+.text-gradient {
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card {
+  @apply rounded-xl border border-stroke bg-bg-elev shadow-sm;
+}
+
+.btn-primary {
+  @apply bg-brand hover:bg-brand-2 text-white font-medium px-4 py-2 rounded-lg transition-colors duration-200 focus:ring-2 focus:ring-brand focus:ring-offset-2 focus:ring-offset-bg-root;
+}
+
+.btn-secondary {
+  @apply bg-bg-elev hover:bg-stroke text-text border border-stroke font-medium px-4 py-2 rounded-lg transition-colors duration-200 focus:ring-2 focus:ring-brand focus:ring-offset-2 focus:ring-offset-bg-root;
+}
+
+.input {
+  @apply bg-bg-elev border border-stroke text-text placeholder-text-dim rounded-lg px-3 py-2 focus:border-brand focus:ring-1 focus:ring-brand transition-colors duration-200;
+}
+
+.content-offset {
+  margin-left: 20rem;
+}
+
+@media (max-width: 1023px) {
+  .content-offset {
+    margin-left: 0;
+  }
+}
+
+.content-centered {
+  margin-left: 0;
+}
